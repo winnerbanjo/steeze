@@ -1,0 +1,3 @@
+import {getProducts,canReadNileCatalog} from '@/lib/nile/client';import{ProductGrid}from'@/components/storefront';
+export const dynamic = 'force-dynamic';
+export default async function Category({params}:{params:Promise<{category:string}>}){const {category}=await params;let products:import('@/lib/nile/types').Product[]=[];if(canReadNileCatalog){try{products=await getProducts({category,page:1,limit:40});}catch{}}return <div className="page-wrap"><div className="page-intro"><span className="eyebrow">THE STEEZ COLLECTION</span><h1>{category.replaceAll('-',' ')}</h1></div>{products.length?<ProductGrid products={products}/>:<div className="empty-catalog"><h2>Styles coming soon.</h2><p>This collection will appear when it is available in the Nile catalogue.</p></div>}</div>}

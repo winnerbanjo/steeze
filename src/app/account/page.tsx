@@ -1,0 +1,1 @@
+import Link from'next/link';export default function Account(){return <div className="text-page"><span className="eyebrow">YOUR STEEZ ACCOUNT</span><h1>Your account.</h1><p className="lead">Customer sign-in and order history become available when Nile authentication is connected.</p><Link className="button button-dark" href="/account/login">Sign in</Link></div>}

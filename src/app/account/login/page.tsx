@@ -1,0 +1,1 @@
+import Link from'next/link';export default function Login(){return <div className="text-page"><span className="eyebrow">CUSTOMER ACCOUNT</span><h1>Welcome back.</h1><p>Passwordless email sign-in is not active until Nile authentication is configured.</p><Link className="text-link" href="/contact">Need help? Contact us →</Link></div>}

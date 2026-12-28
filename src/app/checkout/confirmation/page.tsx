@@ -1,0 +1,1 @@
+import Link from'next/link';export default function Page(){return <div className="text-page"><span className="eyebrow">ORDER UPDATE</span><h1>We’re checking.</h1><p>Order confirmation appears after Nile verifies the payment status.</p><Link href="/account/orders" className="text-link">View your orders →</Link></div>}

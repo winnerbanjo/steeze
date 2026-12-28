@@ -1,0 +1,1 @@
+export default async function Order({params}:{params:Promise<{id:string}>}){const{id}=await params;return <div className="text-page"><span className="eyebrow">ORDER DETAILS</span><h1>Order {id}</h1><p>Order status is verified against Nile after customer authentication.</p></div>}

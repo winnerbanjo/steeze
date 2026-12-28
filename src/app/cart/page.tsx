@@ -1,0 +1,1 @@
+import{CartView}from'@/components/shop-tools';export const metadata={title:'Shopping bag'};export default function Cart(){return <div className="page-wrap"><div className="page-intro"><span className="eyebrow">YOUR SELECTION</span><h1>Shopping bag</h1></div><CartView/></div>}

@@ -1,0 +1,2 @@
+import{getProducts,canReadNileCatalog}from'@/lib/nile/client';import{WishlistView}from'@/components/shop-tools';export const metadata={title:'Wishlist'};export const dynamic = 'force-dynamic';
+export default async function Page(){let products:import('@/lib/nile/types').Product[]=[];if(canReadNileCatalog){try{products=await getProducts({page:1,limit:100})}catch{}}return <div className="page-wrap"><div className="page-intro"><span className="eyebrow">YOUR EDIT</span><h1>Wishlist</h1></div><WishlistView products={products}/></div>}

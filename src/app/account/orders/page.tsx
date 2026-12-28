@@ -1,0 +1,1 @@
+export default function Orders(){return <div className="text-page"><span className="eyebrow">YOUR ORDERS</span><h1>Order history.</h1><p>Sign in with your Nile customer account to view your orders.</p></div>}

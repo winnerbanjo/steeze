@@ -1,0 +1,1 @@
+import Link from'next/link';export default function Page(){return <div className="text-page"><span className="eyebrow">PAYMENT</span><h1>Payment status.</h1><p>Payment status must be confirmed with Nile. Returning from a payment provider alone does not confirm an order as paid.</p><Link href="/cart" className="text-link">Back to your bag →</Link></div>}

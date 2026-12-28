@@ -1,0 +1,7 @@
+import { nile } from './client';
+export type NileCartLine = { productId:string; variantID?:string|null; quantity:number; price:number; product?:{uuid:string;name:string;imageUrl?:string;price:number;discountedPrice?:number|null}; variant?:{id:string;name?:string;attributes?:Array<{attribute?:{name?:string};productAttribute?:{name?:string}}>}|null };
+export type NileCart = { cartId:string; items:NileCartLine[]; total:number };
+export async function readCart(cartId?:string){return nile<NileCart>('/cart',{headers:cartId?{'x-anonymous-cart-id':cartId}:{},cache:'no-store'});}
+export async function addCartItem(cartId:string|undefined,productId:string,quantity=1,variantId?:string){return nile<NileCartLine>('/cart/items',{method:'POST',headers:cartId?{'x-anonymous-cart-id':cartId}:{},body:JSON.stringify({productId,quantity,isVariant:Boolean(variantId),...(variantId?{variantId}:{}),...(!variantId?{variantId:null}:{})}),cache:'no-store'});}
+export async function setCartQuantity(cartId:string,productId:string,quantity:number,variantId?:string){return nile<{count:number}>('/cart/items',{method:'PATCH',headers:{'x-anonymous-cart-id':cartId},body:JSON.stringify({productId,quantity,isVariant:Boolean(variantId),variantId:variantId||null}),cache:'no-store'});}
+export async function removeCartItem(cartId:string,productId:string,variantId?:string){const q=variantId?`?variantId=${encodeURIComponent(variantId)}`:'';return nile<{count:number}>(`/cart/items/${encodeURIComponent(productId)}${q}`,{method:'DELETE',headers:{'x-anonymous-cart-id':cartId},cache:'no-store'});}
