@@ -1,6 +1,8 @@
 import { z } from 'zod';
 
 export const sectionTypes = ['hero', 'categories', 'products', 'editorial', 'wholesale', 'promise'] as const;
+export const defaultTheme = { brand: '#801b35', headerBackground: '#ffffff', headerText: '#151515', buttonBackground: '#801b35', buttonText: '#ffffff', heroOverlay: '#151515' };
+const themeSchema = z.object({ brand: z.string().regex(/^#[0-9a-fA-F]{6}$/), headerBackground: z.string().regex(/^#[0-9a-fA-F]{6}$/), headerText: z.string().regex(/^#[0-9a-fA-F]{6}$/), buttonBackground: z.string().regex(/^#[0-9a-fA-F]{6}$/), buttonText: z.string().regex(/^#[0-9a-fA-F]{6}$/), heroOverlay: z.string().regex(/^#[0-9a-fA-F]{6}$/) }).default(defaultTheme);
 
 const sectionSchema = z.object({
   id: z.string().min(1).max(60),
@@ -12,6 +14,7 @@ const sectionSchema = z.object({
 export const homepageContentSchema = z.object({
   version: z.literal(1),
   sections: z.array(sectionSchema).min(1).max(12),
+  theme: themeSchema,
 });
 
 export type HomepageSection = z.infer<typeof sectionSchema>;
@@ -19,6 +22,7 @@ export type HomepageContent = z.infer<typeof homepageContentSchema>;
 
 export const defaultHomepageContent: HomepageContent = {
   version: 1,
+  theme: defaultTheme,
   sections: [
     { id: 'hero', type: 'hero', enabled: true, content: { image: '/images/steez-fabric-hero.jpeg', eyebrow: 'STEEZ AESTHETIQUE · MADE IN NIGERIA', title: 'Made in Nigeria.', emphasis: 'Styled by you.', description: 'Quality Nigerian-made fashion at prices you’ll love.', buttonLabel: 'Discover the collection', buttonHref: '/shop', caption: 'STEEZ AESTHETIQUE', captionDetail: 'MADE IN NIGERIA' } },
     { id: 'categories', type: 'categories', enabled: true, content: { eyebrow: 'FIND YOUR FEEL', title: 'Shop by category', featureEyebrow: 'THE STEEZ EDIT', featureTitle: 'Style that\nfeels like you.', featureButton: 'Explore the collection', newEyebrow: 'JUST LANDED', newTitle: 'New arrivals', newButton: 'See what’s new', businessEyebrow: 'FOR YOUR BUSINESS', businessTitle: 'Good style\ntravels.', businessButton: 'Discover wholesale' } },
@@ -70,5 +74,5 @@ export function mergeHomepageContent(value: unknown): HomepageContent {
   const known = new Set(sectionTypes);
   const received = parsed.data.sections.filter((section) => known.has(section.type));
   const seen = new Set<string>();
-  return { version: 1, sections: received.filter((section) => !seen.has(section.type) && Boolean(seen.add(section.type))) };
+  return { version: 1, sections: received.filter((section) => !seen.has(section.type) && Boolean(seen.add(section.type))), theme: parsed.data.theme };
 }
