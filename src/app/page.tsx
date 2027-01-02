@@ -13,7 +13,11 @@ function safeHref(href: string | undefined, fallback: string) {
 }
 
 function safeImage(src: string | undefined) {
-  return src?.startsWith('/') ? src : '/images/steez-fabric-hero.jpeg';
+  if (src?.startsWith('/')) return src;
+  try {
+    const url = new URL(src || '');
+    return url.protocol === 'https:' && url.hostname.endsWith('.public.blob.vercel-storage.com') ? url.toString() : '/images/steez-fabric-hero.jpeg';
+  } catch { return '/images/steez-fabric-hero.jpeg'; }
 }
 
 function HomeSection({ section, products, categories }: { section: HomepageSection; products: import('@/lib/nile/types').Product[]; categories: import('@/lib/nile/types').Category[] }) {
