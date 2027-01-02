@@ -7,3 +7,4 @@ out
 
 *.tsbuildinfo
 .next-build-old
+data/homepage-content.local.json
